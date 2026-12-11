@@ -1,0 +1,1246 @@
+{
+  "meta": {
+    "title": "Jewel Heist",
+    "generator_seed": 1225,
+    "schedule_attempt": 35,
+    "note": "Clue 'text' fields are free to edit. Structured fields carry the meaning; change them only together with a re-run of verify.",
+    "reclued": [
+      {
+        "hour": 1,
+        "seed": 1,
+        "tries": 40
+      },
+      {
+        "hour": 2,
+        "seed": 1,
+        "tries": 40
+      },
+      {
+        "hour": 3,
+        "seed": 1,
+        "tries": 40
+      },
+      {
+        "hour": 4,
+        "seed": 1,
+        "tries": 40
+      },
+      {
+        "hour": 5,
+        "seed": 1,
+        "tries": 60,
+        "repose": true
+      },
+      {
+        "hour": 6,
+        "seed": 1,
+        "tries": 60,
+        "repose": true
+      }
+    ]
+  },
+  "cast": {
+    "A": "Arthur",
+    "B": "Beatrice",
+    "C": "Charles",
+    "D": "David",
+    "E": "Edgar",
+    "F": "Fiona"
+  },
+  "map": {
+    "grid": [
+      "SSMMMG",
+      "ESSMGG",
+      "ESSGGG",
+      "ELLGGG",
+      "ELLBGG",
+      "LLBBBG"
+    ],
+    "rooms": {
+      "E": {
+        "name": "The Egyptian Gallery",
+        "cells": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "capacity": 1
+      },
+      "S": {
+        "name": "The Solarium",
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "capacity": 3
+      },
+      "L": {
+        "name": "The Landscape Gallery",
+        "cells": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "capacity": 3
+      },
+      "M": {
+        "name": "The Marble Foyer",
+        "cells": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "capacity": 2
+      },
+      "B": {
+        "name": "The Bronze Room",
+        "cells": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "capacity": 2
+      },
+      "G": {
+        "name": "The Grand Hall",
+        "cells": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "capacity": 3
+      }
+    },
+    "doors": [
+      {
+        "rooms": [
+          "E",
+          "S"
+        ],
+        "cells": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "E",
+          "L"
+        ],
+        "cells": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "S",
+          "L"
+        ],
+        "cells": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "S",
+          "M"
+        ],
+        "cells": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "L",
+          "B"
+        ],
+        "cells": [
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "M",
+          "G"
+        ],
+        "cells": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "B",
+          "G"
+        ],
+        "cells": [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "S",
+          "G"
+        ],
+        "cells": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "rooms": [
+          "L",
+          "G"
+        ],
+        "cells": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ],
+    "adjacency": {
+      "E": [
+        "S",
+        "L"
+      ],
+      "S": [
+        "E",
+        "L",
+        "M",
+        "G"
+      ],
+      "L": [
+        "E",
+        "S",
+        "B",
+        "G"
+      ],
+      "M": [
+        "S",
+        "G"
+      ],
+      "B": [
+        "L",
+        "G"
+      ],
+      "G": [
+        "S",
+        "L",
+        "M",
+        "B"
+      ]
+    },
+    "features": {
+      "bench": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "window": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "painting": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "statue": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "column": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "sarcophagus": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "jewel": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "door": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "nothing": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    }
+  },
+  "schedule": {
+    "1": {
+      "A": [
+        5,
+        2
+      ],
+      "B": [
+        1,
+        3
+      ],
+      "C": [
+        2,
+        4
+      ],
+      "D": [
+        4,
+        6
+      ],
+      "E": [
+        6,
+        1
+      ],
+      "F": [
+        3,
+        5
+      ]
+    },
+    "2": {
+      "A": [
+        6,
+        5
+      ],
+      "B": [
+        2,
+        6
+      ],
+      "C": [
+        3,
+        2
+      ],
+      "D": [
+        5,
+        3
+      ],
+      "E": [
+        4,
+        1
+      ],
+      "F": [
+        1,
+        4
+      ]
+    },
+    "3": {
+      "A": [
+        5,
+        5
+      ],
+      "B": [
+        2,
+        3
+      ],
+      "C": [
+        4,
+        4
+      ],
+      "D": [
+        6,
+        6
+      ],
+      "E": [
+        1,
+        1
+      ],
+      "F": [
+        3,
+        2
+      ]
+    },
+    "4": {
+      "A": [
+        2,
+        4
+      ],
+      "B": [
+        4,
+        2
+      ],
+      "C": [
+        6,
+        5
+      ],
+      "D": [
+        5,
+        3
+      ],
+      "E": [
+        1,
+        6
+      ],
+      "F": [
+        3,
+        1
+      ]
+    },
+    "5": {
+      "A": [
+        3,
+        5
+      ],
+      "B": [
+        1,
+        6
+      ],
+      "C": [
+        5,
+        2
+      ],
+      "D": [
+        4,
+        1
+      ],
+      "E": [
+        6,
+        4
+      ],
+      "F": [
+        2,
+        3
+      ]
+    },
+    "6": {
+      "A": [
+        6,
+        5
+      ],
+      "B": [
+        5,
+        2
+      ],
+      "C": [
+        3,
+        3
+      ],
+      "D": [
+        1,
+        1
+      ],
+      "E": [
+        4,
+        6
+      ],
+      "F": [
+        2,
+        4
+      ]
+    }
+  },
+  "rooms_by_hour": {
+    "1": {
+      "A": "L",
+      "B": "M",
+      "C": "M",
+      "D": "G",
+      "E": "L",
+      "F": "G"
+    },
+    "2": {
+      "A": "B",
+      "B": "G",
+      "C": "S",
+      "D": "L",
+      "E": "E",
+      "F": "M"
+    },
+    "3": {
+      "A": "G",
+      "B": "S",
+      "C": "G",
+      "D": "G",
+      "E": "S",
+      "F": "S"
+    },
+    "4": {
+      "A": "M",
+      "B": "L",
+      "C": "B",
+      "D": "L",
+      "E": "G",
+      "F": "E"
+    },
+    "5": {
+      "A": "G",
+      "B": "G",
+      "C": "L",
+      "D": "E",
+      "E": "B",
+      "F": "S"
+    },
+    "6": {
+      "A": "B",
+      "B": "L",
+      "C": "S",
+      "D": "S",
+      "E": "G",
+      "F": "M"
+    }
+  },
+  "jewel_timeline": [
+    {
+      "hour": 1,
+      "grand_hall": [
+        "D",
+        "F"
+      ],
+      "holder_before": null,
+      "event": "no_theft",
+      "holder_after": null
+    },
+    {
+      "hour": 2,
+      "grand_hall": [
+        "B"
+      ],
+      "holder_before": null,
+      "event": "theft",
+      "holder_after": "B"
+    },
+    {
+      "hour": 3,
+      "grand_hall": [
+        "A",
+        "C",
+        "D"
+      ],
+      "holder_before": "B",
+      "holder_room": "S",
+      "holder_room_occupancy": 3,
+      "event": "no_transfer",
+      "holder_after": "B"
+    },
+    {
+      "hour": 4,
+      "grand_hall": [
+        "E"
+      ],
+      "holder_before": "B",
+      "holder_room": "L",
+      "holder_room_occupancy": 2,
+      "event": "transfer",
+      "holder_after": "D"
+    },
+    {
+      "hour": 5,
+      "grand_hall": [
+        "A",
+        "B"
+      ],
+      "holder_before": "D",
+      "holder_room": "E",
+      "holder_room_occupancy": 1,
+      "event": "no_transfer",
+      "holder_after": "D"
+    },
+    {
+      "hour": 6,
+      "grand_hall": [
+        "E"
+      ],
+      "holder_before": "D",
+      "holder_room": "S",
+      "holder_room_occupancy": 2,
+      "event": "transfer",
+      "holder_after": "C"
+    }
+  ],
+  "answer": {
+    "final_holder": "C",
+    "final_holder_name": "Charles"
+  },
+  "hours": {
+    "1": {
+      "detective": "A",
+      "tier": "solo",
+      "partner_info": null,
+      "clues": [
+        {
+          "id": "H1-1",
+          "type": "on_feature",
+          "suspect": "A",
+          "feature": "painting",
+          "text": "Arthur was standing in front of a painting."
+        },
+        {
+          "id": "H1-2",
+          "type": "room_count",
+          "room": "M",
+          "count": 2,
+          "text": "The motion sensor in The Marble Foyer recorded exactly two people."
+        },
+        {
+          "id": "H1-3",
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "jewel",
+          "text": "David was standing right in front of the Jewel."
+        },
+        {
+          "id": "H1-4",
+          "type": "on_feature",
+          "suspect": "B",
+          "feature": "statue",
+          "text": "Beatrice was standing in front of a statue."
+        },
+        {
+          "id": "H1-5",
+          "type": "on_feature",
+          "suspect": "E",
+          "feature": "window",
+          "text": "Edgar was standing by a window."
+        },
+        {
+          "id": "H1-6",
+          "type": "in_room",
+          "suspect": "F",
+          "room": "G",
+          "text": "Fiona was in The Grand Hall."
+        },
+        {
+          "id": "H1-7",
+          "type": "diagonal",
+          "suspect": "C",
+          "other": "F",
+          "text": "Charles was standing diagonally next to Fiona (corner to corner)."
+        },
+        {
+          "id": "H1-8",
+          "type": "in_room",
+          "suspect": "A",
+          "room": "L",
+          "text": "Arthur was in The Landscape Gallery."
+        },
+        {
+          "id": "H1-9",
+          "type": "not_in_room",
+          "suspect": "E",
+          "room": "S",
+          "text": "Edgar was not in The Solarium."
+        }
+      ]
+    },
+    "2": {
+      "detective": "B",
+      "tier": "solo",
+      "partner_info": null,
+      "clues": [
+        {
+          "id": "H2-1",
+          "type": "on_feature",
+          "suspect": "E",
+          "feature": "sarcophagus",
+          "text": "Edgar was standing in front of the sarcophagus."
+        },
+        {
+          "id": "H2-2",
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "bench",
+          "text": "David was sitting on a bench."
+        },
+        {
+          "id": "H2-3",
+          "type": "on_feature",
+          "suspect": "F",
+          "feature": "statue",
+          "text": "Fiona was standing in front of a statue."
+        },
+        {
+          "id": "H2-4",
+          "type": "on_feature",
+          "suspect": "C",
+          "feature": "door",
+          "text": "Charles was standing in front of a door."
+        },
+        {
+          "id": "H2-5",
+          "type": "in_room",
+          "suspect": "A",
+          "room": "B",
+          "text": "Arthur was in The Bronze Room."
+        },
+        {
+          "id": "H2-6",
+          "type": "feature_count",
+          "feature": "door",
+          "count": 1,
+          "text": "Exactly one person was standing in front of a door."
+        },
+        {
+          "id": "H2-7",
+          "type": "room_count",
+          "room": "S",
+          "count": 1,
+          "text": "The motion sensor in The Solarium recorded exactly one person."
+        },
+        {
+          "id": "H2-8",
+          "type": "in_room",
+          "suspect": "C",
+          "room": "S",
+          "text": "Charles was in The Solarium."
+        }
+      ]
+    },
+    "3": {
+      "detective": "A",
+      "tier": "balanced",
+      "partner_info": {
+        "hour": 2,
+        "suspects": [
+          "A",
+          "C"
+        ]
+      },
+      "clues": [
+        {
+          "id": "H3-1",
+          "type": "room_count",
+          "room": "S",
+          "count": 3,
+          "text": "The motion sensor in The Solarium recorded exactly three people."
+        },
+        {
+          "id": "H3-2",
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "column",
+          "text": "David was standing beside a stone column."
+        },
+        {
+          "id": "H3-3",
+          "type": "on_feature",
+          "suspect": "E",
+          "feature": "window",
+          "text": "Edgar was standing by a window."
+        },
+        {
+          "id": "H3-4",
+          "type": "on_feature",
+          "suspect": "C",
+          "feature": "door",
+          "text": "Charles was standing in front of a door."
+        },
+        {
+          "id": "H3-5",
+          "type": "on_feature",
+          "suspect": "F",
+          "feature": "door",
+          "text": "Fiona was standing in front of a door."
+        },
+        {
+          "id": "H3-6",
+          "type": "west_of",
+          "suspect": "F",
+          "other": "B",
+          "text": "Fiona was standing further west than Beatrice."
+        }
+      ]
+    },
+    "4": {
+      "detective": "B",
+      "tier": "balanced",
+      "partner_info": {
+        "hour": 3,
+        "suspects": [
+          "A",
+          "C"
+        ]
+      },
+      "clues": [
+        {
+          "id": "H4-1",
+          "type": "in_room",
+          "suspect": "F",
+          "room": "E",
+          "text": "Fiona was in The Egyptian Gallery."
+        },
+        {
+          "id": "H4-2",
+          "type": "on_feature",
+          "suspect": "E",
+          "feature": "column",
+          "text": "Edgar was standing beside a stone column."
+        },
+        {
+          "id": "H4-3",
+          "type": "room_count",
+          "room": "S",
+          "count": 0,
+          "text": "The motion sensor in The Solarium recorded no one at all."
+        },
+        {
+          "id": "H4-4",
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "bench",
+          "text": "David was sitting on a bench."
+        },
+        {
+          "id": "H4-5",
+          "type": "same_room",
+          "suspect": "B",
+          "other": "D",
+          "text": "Beatrice and David were in the same room."
+        },
+        {
+          "id": "H4-6",
+          "type": "north_of",
+          "suspect": "F",
+          "other": "C",
+          "text": "Fiona was standing further north than Charles."
+        }
+      ]
+    },
+    "5": {
+      "detective": "A",
+      "tier": "movement",
+      "partner_info": {
+        "hour": 4,
+        "suspects": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "clues": [
+        {
+          "id": "H5-1",
+          "type": "on_feature",
+          "suspect": "B",
+          "feature": "painting",
+          "text": "Beatrice was standing in front of a painting."
+        },
+        {
+          "id": "H5-2",
+          "type": "feature_count",
+          "feature": "door",
+          "count": 0,
+          "text": "No one was standing in front of a door."
+        },
+        {
+          "id": "H5-3",
+          "type": "diagonal",
+          "suspect": "C",
+          "other": "D",
+          "text": "Charles was standing diagonally next to David (corner to corner)."
+        },
+        {
+          "id": "H5-4",
+          "type": "room_count",
+          "room": "B",
+          "count": 1,
+          "text": "The motion sensor in The Bronze Room recorded exactly one person."
+        }
+      ]
+    },
+    "6": {
+      "detective": "B",
+      "tier": "movement",
+      "partner_info": {
+        "hour": 5,
+        "suspects": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "clues": [
+        {
+          "id": "H6-1",
+          "type": "alone",
+          "suspect": "E",
+          "text": "Edgar had their room entirely to themselves."
+        },
+        {
+          "id": "H6-2",
+          "type": "on_feature",
+          "suspect": "B",
+          "feature": "painting",
+          "text": "Beatrice was standing in front of a painting."
+        },
+        {
+          "id": "H6-3",
+          "type": "same_room",
+          "suspect": "C",
+          "other": "D",
+          "text": "Charles and David were in the same room."
+        },
+        {
+          "id": "H6-4",
+          "type": "diagonal",
+          "suspect": "C",
+          "other": "F",
+          "text": "Charles was standing diagonally next to Fiona (corner to corner)."
+        }
+      ]
+    }
+  }
+}
