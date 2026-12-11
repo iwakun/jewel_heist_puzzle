@@ -32,49 +32,47 @@ PASS all preferred arc options hold (H1 G=2-3, H5 alone in Egyptian, H6 recipien
 PASS jewel_timeline in JSON matches recomputation
 PASS answer field matches
 
-## Hour 1 — Detective A — tier solo — 8 clues
-PASS H1-1 true in schedule: Arthur was standing in front of a painting.
-PASS H1-2 true in schedule: The motion sensor in The Marble Foyer recorded exactly two people.
-PASS H1-3 true in schedule: Edgar was standing by a window.
-PASS H1-4 true in schedule: Beatrice was standing in front of a statue.
-PASS H1-5 true in schedule: David was sitting on a bench.
-PASS H1-6 true in schedule: Fiona was in The Grand Hall.
-PASS H1-7 true in schedule: Charles was standing diagonally next to Fiona (corner to corner).
-PASS H1-8 true in schedule: Arthur was in The Landscape Gallery.
+## Hour 1 — Detective A — tier solo — 7 clues
+PASS H1-1 true in schedule: Edgar was standing by a window.
+PASS H1-2 true in schedule: Beatrice was standing in front of a statue.
+PASS H1-3 true in schedule: Arthur was in The Landscape Gallery.
+PASS H1-4 true in schedule: Arthur was standing in front of a painting.
+PASS H1-5 true in schedule: Charles was standing diagonally next to Fiona (corner to corner).
+PASS H1-6 true in schedule: Beatrice and Charles were in the same room.
+PASS H1-7 true in schedule: Charles was in The Marble Foyer.
 PASS no partner info used
 PASS 2. solo uniqueness: 1 solution(s)
-PASS clue count 8 within target 5-12
-PASS 5. human-deducible without guessing: 14 steps, rules used ['count', 'given', 'line', 'relation']
-PASS difficulty 4.2/10 within band [3, 5)
+PASS clue count 7 within target 5-12
+PASS 5. human-deducible without guessing: 12 steps, rules used ['given', 'line', 'relation']
+PASS difficulty 2.8/10 within band [2, 4)
      solvable with basic rules only (no subsets): yes
-PASS 6. H1-1 non-redundant (removing it breaks difficulty band (rises to 5.4))
+PASS 6. H1-1 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H1-2 non-redundant (removing it breaks uniqueness + human deducibility)
-PASS 6. H1-3 non-redundant (removing it breaks difficulty band (rises to 7.2))
-PASS 6. H1-4 non-redundant (removing it breaks difficulty band (rises to 6.3))
+PASS 6. H1-3 non-redundant (removing it breaks human deducibility)
+PASS 6. H1-4 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H1-5 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H1-6 non-redundant (removing it breaks uniqueness + human deducibility)
-PASS 6. H1-7 non-redundant (removing it breaks uniqueness + human deducibility)
-PASS 6. H1-8 non-redundant (removing it breaks difficulty band (rises to 5.4))
+PASS 6. H1-7 non-redundant (removing it breaks difficulty band (rises to 5.1))
 
 ## Hour 2 — Detective B — tier solo — 8 clues
-PASS H2-1 true in schedule: Fiona was standing in front of a statue.
-PASS H2-2 true in schedule: Edgar was standing in front of the sarcophagus.
-PASS H2-3 true in schedule: Charles was standing in front of a door.
-PASS H2-4 true in schedule: Exactly one person was standing in front of a door.
-PASS H2-5 true in schedule: Arthur was in The Bronze Room.
-PASS H2-6 true in schedule: David was sitting on a bench.
-PASS H2-7 true in schedule: The motion sensor in The Landscape Gallery recorded exactly one person.
-PASS H2-8 true in schedule: Charles was in The Solarium.
+PASS H2-1 true in schedule: Edgar was standing in front of the sarcophagus.
+PASS H2-2 true in schedule: Fiona was standing in front of a statue.
+PASS H2-3 true in schedule: Arthur was in The Bronze Room.
+PASS H2-4 true in schedule: David was sitting on a bench.
+PASS H2-5 true in schedule: No one was standing in front of a painting.
+PASS H2-6 true in schedule: The motion sensor in The Landscape Gallery recorded exactly one person.
+PASS H2-7 true in schedule: Beatrice was in The Grand Hall.
+PASS H2-8 true in schedule: David was in The Landscape Gallery.
 PASS no partner info used
 PASS 2. solo uniqueness: 1 solution(s)
 PASS clue count 8 within target 5-12
-PASS 5. human-deducible without guessing: 17 steps, rules used ['count', 'given', 'line']
-PASS difficulty 4.2/10 within band [3, 5)
+PASS 5. human-deducible without guessing: 16 steps, rules used ['count', 'given', 'line']
+PASS difficulty 3.2/10 within band [2, 4)
      solvable with basic rules only (no subsets): yes
 PASS 6. H2-1 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H2-2 non-redundant (removing it breaks uniqueness + human deducibility)
-PASS 6. H2-3 non-redundant (removing it breaks human deducibility)
-PASS 6. H2-4 non-redundant (removing it breaks human deducibility)
+PASS 6. H2-3 non-redundant (removing it breaks uniqueness + human deducibility)
+PASS 6. H2-4 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H2-5 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H2-6 non-redundant (removing it breaks uniqueness + human deducibility)
 PASS 6. H2-7 non-redundant (removing it breaks uniqueness + human deducibility)

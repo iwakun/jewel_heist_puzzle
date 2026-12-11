@@ -1,24 +1,23 @@
 # Hour 1
 
-1. Arthur was standing in front of a painting.
-2. The motion sensor in The Marble Foyer recorded exactly two people.
-3. Edgar was standing by a window.
-4. Beatrice was standing in front of a statue.
-5. David was sitting on a bench.
-6. Fiona was in The Grand Hall.
-7. Charles was standing diagonally next to Fiona (corner to corner).
-8. Arthur was in The Landscape Gallery.
+1. Edgar was standing by a window.
+2. Beatrice was standing in front of a statue.
+3. Arthur was in The Landscape Gallery.
+4. Arthur was standing in front of a painting.
+5. Charles was standing diagonally next to Fiona (corner to corner).
+6. Beatrice and Charles were in the same room.
+7. Charles was in The Marble Foyer.
 
 # Hour 2
 
-1. Fiona was standing in front of a statue.
-2. Edgar was standing in front of the sarcophagus.
-3. Charles was standing in front of a door.
-4. Exactly one person was standing in front of a door.
-5. Arthur was in The Bronze Room.
-6. David was sitting on a bench.
-7. The motion sensor in The Landscape Gallery recorded exactly one person.
-8. Charles was in The Solarium.
+1. Edgar was standing in front of the sarcophagus.
+2. Fiona was standing in front of a statue.
+3. Arthur was in The Bronze Room.
+4. David was sitting on a bench.
+5. No one was standing in front of a painting.
+6. The motion sensor in The Landscape Gallery recorded exactly one person.
+7. Beatrice was in The Grand Hall.
+8. David was in The Landscape Gallery.
 
 # Hour 3
 

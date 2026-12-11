@@ -26,37 +26,34 @@
 
 Notation: `R#C#` means row (1 to 6, north to south) and column (1 to 6, west to east) of the walkable floor. Each step names the single technique used. *Row/column claim:* a suspect confined to one row or column owns it. *Hidden single:* only one suspect can still reach a row or column. *Counting:* sensor or feature totals. *Relation:* same room, diagonal, or north/west comparisons. Each step follows from the steps before it, so no guessing is needed. The 🔑 marks each hour's hardest step, which is the best place to give a hint.
 
-## Hour 1 — Detective A — difficulty 4.2/10
+## Hour 1 — Detective A — difficulty 2.8/10
 
 **Partner input:** none, solved alone.
 
 **Clues**
 
-1. Arthur was standing in front of a painting.
-2. The motion sensor in The Marble Foyer recorded exactly two people.
-3. Edgar was standing by a window.
-4. Beatrice was standing in front of a statue.
-5. David was sitting on a bench.
-6. Fiona was in The Grand Hall.
-7. Charles was standing diagonally next to Fiona (corner to corner).
-8. Arthur was in The Landscape Gallery.
+1. Edgar was standing by a window.
+2. Beatrice was standing in front of a statue.
+3. Arthur was in The Landscape Gallery.
+4. Arthur was standing in front of a painting.
+5. Charles was standing diagonally next to Fiona (corner to corner).
+6. Beatrice and Charles were in the same room.
+7. Charles was in The Marble Foyer.
 
 **Deduction**
 
-1. *Clue 1.* Arthur was standing in front of a painting. → Arthur → 6 squares left (Solarium / Landscape Gallery / Grand Hall)
-2. *Clue 3.* Edgar was standing by a window. → Edgar → 6 squares left (Solarium / Landscape Gallery / Grand Hall)
-3. *Clue 4.* Beatrice was standing in front of a statue. → Beatrice → R1C3, R1C4, R6C3, R6C4
-4. *Clue 5.* David was sitting on a bench. → David → R2C3, R3C6, R4C6, R5C3
-5. *Clue 6.* Fiona was in The Grand Hall. → Fiona → 12 squares left (Grand Hall)
-6. *Clue 8.* Arthur was in The Landscape Gallery. → Arthur → R5C2 **✔ Arthur (A) is at R5C2 (Landscape Gallery, painting).**
-7. *Row/column claim.* Arthur is at R5C2 (Landscape Gallery, painting); no one else can use row 5 or column 2.
-8. *🔑 key step · Counting · clue 2.* The motion sensor in The Marble Foyer recorded exactly two people. Only Beatrice and Charles can still be there, so both must be. → Beatrice → R1C3, R1C4; Charles → R1C3, R1C4, R1C5, R2C4
-9. *Row/column claim.* All of Beatrice's remaining squares (R1C3, R1C4) lie in row 1, so no one else can be there. **✔ Charles (C) is at R2C4 (Marble Foyer, door).**
-10. *Row/column claim.* Charles is at R2C4 (Marble Foyer, door); no one else can use row 2 or column 4. **✔ Beatrice (B) is at R1C3 (Marble Foyer, statue, door).** **✔ Edgar (E) is at R6C1 (Landscape Gallery, window, door).**
-11. *Row/column claim.* Edgar is at R6C1 (Landscape Gallery, window, door); no one else can use row 6 or column 1.
-12. *Row/column claim.* All of David's remaining squares (R3C6, R4C6) lie in column 6, so no one else can be there.
-13. *Relation · clue 7.* Charles was standing diagonally next to Fiona (corner to corner). Given where Charles can still be, that rules out R4C5 for Fiona. → Fiona → R3C5 **✔ Fiona (F) is at R3C5 (Grand Hall).**
-14. *Row/column claim.* Fiona is at R3C5 (Grand Hall); no one else can use row 3 or column 5. **✔ David (D) is at R4C6 (Grand Hall, bench, Jewel).**
+1. *Clue 1.* Edgar was standing by a window. → Edgar → 6 squares left (Solarium / Landscape Gallery / Grand Hall)
+2. *Clue 2.* Beatrice was standing in front of a statue. → Beatrice → R1C3, R1C4, R6C3, R6C4
+3. *Clue 3.* Arthur was in The Landscape Gallery. → Arthur → 6 squares left (Landscape Gallery)
+4. *Clue 4.* Arthur was standing in front of a painting. → Arthur → R5C2 **✔ Arthur (A) is at R5C2 (Landscape Gallery, painting).**
+5. *Clue 7.* Charles was in The Marble Foyer. → Charles → R1C3, R1C4, R1C5, R2C4
+6. *Row/column claim.* Arthur is at R5C2 (Landscape Gallery, painting); no one else can use row 5 or column 2.
+7. *🔑 key step · Relation · clue 6.* Beatrice and Charles were in the same room. Given where Charles can still be, that rules out R1C4, R6C3, R6C4 for Beatrice. → Beatrice → R1C3 **✔ Beatrice (B) is at R1C3 (Marble Foyer, statue, door).**
+8. *Row/column claim.* Beatrice is at R1C3 (Marble Foyer, statue, door); no one else can use row 1 or column 3. **✔ Charles (C) is at R2C4 (Marble Foyer, door).**
+9. *Row/column claim.* Charles is at R2C4 (Marble Foyer, door); no one else can use row 2 or column 4. **✔ Edgar (E) is at R6C1 (Landscape Gallery, window, door).**
+10. *Row/column claim.* Edgar is at R6C1 (Landscape Gallery, window, door); no one else can use row 6 or column 1.
+11. *Relation · clue 5.* Charles was standing diagonally next to Fiona (corner to corner). Given where Charles can still be, that rules out R3C6, R4C5, R4C6 for Fiona. → Fiona → R3C5 **✔ Fiona (F) is at R3C5 (Grand Hall).**
+12. *Row/column claim.* Fiona is at R3C5 (Grand Hall); no one else can use row 3 or column 5. **✔ David (D) is at R4C6 (Grand Hall, bench, Jewel).**
 
 **Solution**
 
@@ -71,40 +68,39 @@ Notation: `R#C#` means row (1 to 6, north to south) and column (1 to 6, west to 
 
 **Jewel:** No theft. The Grand Hall holds David and Fiona, so nobody is alone with the Jewel.
 
-## Hour 2 — Detective B — difficulty 4.2/10
+## Hour 2 — Detective B — difficulty 3.2/10
 
 **Partner input:** none, solved alone.
 
 **Clues**
 
-1. Fiona was standing in front of a statue.
-2. Edgar was standing in front of the sarcophagus.
-3. Charles was standing in front of a door.
-4. Exactly one person was standing in front of a door.
-5. Arthur was in The Bronze Room.
-6. David was sitting on a bench.
-7. The motion sensor in The Landscape Gallery recorded exactly one person.
-8. Charles was in The Solarium.
+1. Edgar was standing in front of the sarcophagus.
+2. Fiona was standing in front of a statue.
+3. Arthur was in The Bronze Room.
+4. David was sitting on a bench.
+5. No one was standing in front of a painting.
+6. The motion sensor in The Landscape Gallery recorded exactly one person.
+7. Beatrice was in The Grand Hall.
+8. David was in The Landscape Gallery.
 
 **Deduction**
 
-1. *Clue 1.* Fiona was standing in front of a statue. → Fiona → R1C3, R1C4, R6C3, R6C4
-2. *Clue 2.* Edgar was standing in front of the sarcophagus. → Edgar → R3C1, R4C1
-3. *Clue 3.* Charles was standing in front of a door. → Charles → 16 squares left (Egyptian Gallery / Solarium / Landscape Gallery / Marble Foyer / Bronze Room / Grand Hall)
-4. *Clue 5.* Arthur was in The Bronze Room. → Arthur → R5C4, R6C3, R6C4, R6C5
-5. *Clue 6.* David was sitting on a bench. → David → R2C3, R3C6, R4C6, R5C3
-6. *Clue 8.* Charles was in The Solarium. → Charles → R1C1, R1C2, R3C2, R3C3
-7. *Row/column claim.* All of Edgar's remaining squares (R3C1, R4C1) lie in column 1, so no one else can be there.
-8. *Counting · clue 4.* Exactly one person was standing in front of a door. That total is already reached by Charles, so everyone else is kept out. → Arthur → R6C4, R6C5; Beatrice → 18 squares left (Solarium / Landscape Gallery / Marble Foyer / Bronze Room / Grand Hall); Fiona → R1C4, R6C4
-9. *Row/column claim.* All of Arthur's remaining squares (R6C4, R6C5) lie in row 6, so no one else can be there. **✔ Fiona (F) is at R1C4 (Marble Foyer, statue).**
+1. *Clue 1.* Edgar was standing in front of the sarcophagus. → Edgar → R3C1, R4C1
+2. *Clue 2.* Fiona was standing in front of a statue. → Fiona → R1C3, R1C4, R6C3, R6C4
+3. *Clue 3.* Arthur was in The Bronze Room. → Arthur → R5C4, R6C3, R6C4, R6C5
+4. *Clue 4.* David was sitting on a bench. → David → R2C3, R3C6, R4C6, R5C3
+5. *Clue 7.* Beatrice was in The Grand Hall. → Beatrice → 12 squares left (Grand Hall)
+6. *Clue 8.* David was in The Landscape Gallery. → David → R5C3 **✔ David (D) is at R5C3 (Landscape Gallery, bench).**
+7. *Row/column claim.* David is at R5C3 (Landscape Gallery, bench); no one else can use row 5 or column 3.
+8. *Counting · clue 6.* The motion sensor in The Landscape Gallery recorded exactly one person. That total is already reached by David, so everyone else is kept out. → Charles → 22 squares left (Egyptian Gallery / Solarium / Marble Foyer / Bronze Room / Grand Hall)
+9. *🔑 key step · Row/column claim.* All of Arthur's remaining squares (R6C4, R6C5) lie in row 6, so no one else can be there. **✔ Fiona (F) is at R1C4 (Marble Foyer, statue).**
 10. *Row/column claim.* Fiona is at R1C4 (Marble Foyer, statue); no one else can use row 1 or column 4. **✔ Arthur (A) is at R6C5 (Bronze Room).**
 11. *Row/column claim.* Arthur is at R6C5 (Bronze Room); no one else can use row 6 or column 5.
-12. *Row/column claim.* All of Charles's remaining squares (R3C2, R3C3) lie in row 3, so no one else can be there. **✔ Edgar (E) is at R4C1 (Egyptian Gallery, sarcophagus).**
-13. *Row/column claim.* Edgar is at R4C1 (Egyptian Gallery, sarcophagus); no one else can use row 4 or column 1.
-14. *Row/column claim.* All of David's remaining squares (R2C3, R5C3) lie in column 3, so no one else can be there. **✔ Charles (C) is at R3C2 (Solarium, door).**
-15. *Row/column claim.* Charles is at R3C2 (Solarium, door); no one else can use row 3 or column 2.
-16. *🔑 key step · Counting · clue 7.* The motion sensor in The Landscape Gallery recorded exactly one person. Only David can still be there, so David must be. → David → R5C3 **✔ David (D) is at R5C3 (Landscape Gallery, bench).**
-17. *Row/column claim.* David is at R5C3 (Landscape Gallery, bench); no one else can use row 5 or column 3. **✔ Beatrice (B) is at R2C6 (Grand Hall, window).**
+12. *Counting · clue 5.* No one was standing in front of a painting. So nobody can stand there. → Charles → 7 squares left (Egyptian Gallery / Solarium / Grand Hall)
+13. *Row/column claim.* All of Beatrice's remaining squares (R2C6, R3C6, R4C6) lie in column 6, so no one else can be there.
+14. *Row/column claim.* All of Edgar's remaining squares (R3C1, R4C1) lie in column 1, so no one else can be there. **✔ Charles (C) is at R3C2 (Solarium, door).**
+15. *Row/column claim.* Charles is at R3C2 (Solarium, door); no one else can use row 3 or column 2. **✔ Edgar (E) is at R4C1 (Egyptian Gallery, sarcophagus).**
+16. *Row/column claim.* Edgar is at R4C1 (Egyptian Gallery, sarcophagus); no one else can use row 4 or column 1. **✔ Beatrice (B) is at R2C6 (Grand Hall, window).**
 
 **Solution**
 

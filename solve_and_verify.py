@@ -29,10 +29,10 @@ DATA = ROOT / "puzzle_data.json"
 DETECTIVE = {1: "A", 2: "B", 3: "A", 4: "B", 5: "A", 6: "B"}
 TIER = {1: "solo", 2: "solo", 3: "balanced", 4: "balanced", 5: "movement", 6: "movement"}
 CLUE_TARGET = {"solo": (5, 12), "balanced": (5, 7), "movement": (3, 4)}
-# Difficulty bands on the 1-10 scale (designer request 2026-12-10): hours 1-2
-# at 3-4, hours 3-4 at 5-6, hours 5-6 at 7-9. A band covers the displayed
+# Difficulty bands on the 1-10 scale (designer requests 2026-12-10): hours 1-2
+# at 2-3 (lowered from 3-4 after a second playtest), hours 3-4 at 5-6, hours 5-6 at 7-9. A band covers the displayed
 # score, e.g. 3-4 means 3.0 <= score < 5.0. 10 is the cap, so 9.95 is the top.
-DIFF_TARGET = {"solo": (3.0, 5.0), "balanced": (5.0, 7.0), "movement": (7.0, 9.95)}
+DIFF_TARGET = {"solo": (2.0, 4.0), "balanced": (5.0, 7.0), "movement": (7.0, 9.95)}
 TIER_WEIGHT = {
     # easy hours lean on direct "where is X" clues; hard hours on relations/counts
     "solo": {"in_room": 1.6, "on_feature": 1.7, "room_count": 1.1, "same_room": 0.7,

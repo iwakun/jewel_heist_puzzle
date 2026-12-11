@@ -23,22 +23,22 @@
         "repose": true
       },
       {
+        "hour": 3,
+        "seed": 1,
+        "tries": 80,
+        "repose": true
+      },
+      {
         "hour": 1,
         "seed": 1,
-        "tries": 40,
+        "tries": 60,
         "repose": false
       },
       {
         "hour": 2,
         "seed": 1,
-        "tries": 40,
+        "tries": 60,
         "repose": false
-      },
-      {
-        "hour": 3,
-        "seed": 1,
-        "tries": 80,
-        "repose": true
       }
     ]
   },
@@ -921,58 +921,51 @@
         {
           "id": "H1-1",
           "type": "on_feature",
-          "suspect": "A",
-          "feature": "painting",
-          "text": "Arthur was standing in front of a painting."
-        },
-        {
-          "id": "H1-2",
-          "type": "room_count",
-          "room": "M",
-          "count": 2,
-          "text": "The motion sensor in The Marble Foyer recorded exactly two people."
-        },
-        {
-          "id": "H1-3",
-          "type": "on_feature",
           "suspect": "E",
           "feature": "window",
           "text": "Edgar was standing by a window."
         },
         {
-          "id": "H1-4",
+          "id": "H1-2",
           "type": "on_feature",
           "suspect": "B",
           "feature": "statue",
           "text": "Beatrice was standing in front of a statue."
         },
         {
-          "id": "H1-5",
-          "type": "on_feature",
-          "suspect": "D",
-          "feature": "bench",
-          "text": "David was sitting on a bench."
-        },
-        {
-          "id": "H1-6",
+          "id": "H1-3",
           "type": "in_room",
-          "suspect": "F",
-          "room": "G",
-          "text": "Fiona was in The Grand Hall."
+          "suspect": "A",
+          "room": "L",
+          "text": "Arthur was in The Landscape Gallery."
         },
         {
-          "id": "H1-7",
+          "id": "H1-4",
+          "type": "on_feature",
+          "suspect": "A",
+          "feature": "painting",
+          "text": "Arthur was standing in front of a painting."
+        },
+        {
+          "id": "H1-5",
           "type": "diagonal",
           "suspect": "C",
           "other": "F",
           "text": "Charles was standing diagonally next to Fiona (corner to corner)."
         },
         {
-          "id": "H1-8",
+          "id": "H1-6",
+          "type": "same_room",
+          "suspect": "B",
+          "other": "C",
+          "text": "Beatrice and Charles were in the same room."
+        },
+        {
+          "id": "H1-7",
           "type": "in_room",
-          "suspect": "A",
-          "room": "L",
-          "text": "Arthur was in The Landscape Gallery."
+          "suspect": "C",
+          "room": "M",
+          "text": "Charles was in The Marble Foyer."
         }
       ]
     },
@@ -984,58 +977,58 @@
         {
           "id": "H2-1",
           "type": "on_feature",
-          "suspect": "F",
-          "feature": "statue",
-          "text": "Fiona was standing in front of a statue."
-        },
-        {
-          "id": "H2-2",
-          "type": "on_feature",
           "suspect": "E",
           "feature": "sarcophagus",
           "text": "Edgar was standing in front of the sarcophagus."
         },
         {
-          "id": "H2-3",
+          "id": "H2-2",
           "type": "on_feature",
-          "suspect": "C",
-          "feature": "door",
-          "text": "Charles was standing in front of a door."
+          "suspect": "F",
+          "feature": "statue",
+          "text": "Fiona was standing in front of a statue."
         },
         {
-          "id": "H2-4",
-          "type": "feature_count",
-          "feature": "door",
-          "count": 1,
-          "text": "Exactly one person was standing in front of a door."
-        },
-        {
-          "id": "H2-5",
+          "id": "H2-3",
           "type": "in_room",
           "suspect": "A",
           "room": "B",
           "text": "Arthur was in The Bronze Room."
         },
         {
-          "id": "H2-6",
+          "id": "H2-4",
           "type": "on_feature",
           "suspect": "D",
           "feature": "bench",
           "text": "David was sitting on a bench."
         },
         {
-          "id": "H2-7",
+          "id": "H2-5",
+          "type": "feature_count",
+          "feature": "painting",
+          "count": 0,
+          "text": "No one was standing in front of a painting."
+        },
+        {
+          "id": "H2-6",
           "type": "room_count",
           "room": "L",
           "count": 1,
           "text": "The motion sensor in The Landscape Gallery recorded exactly one person."
         },
         {
+          "id": "H2-7",
+          "type": "in_room",
+          "suspect": "B",
+          "room": "G",
+          "text": "Beatrice was in The Grand Hall."
+        },
+        {
           "id": "H2-8",
           "type": "in_room",
-          "suspect": "C",
-          "room": "S",
-          "text": "Charles was in The Solarium."
+          "suspect": "D",
+          "room": "L",
+          "text": "David was in The Landscape Gallery."
         }
       ]
     },

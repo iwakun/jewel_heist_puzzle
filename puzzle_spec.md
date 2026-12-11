@@ -65,8 +65,8 @@ Coordinates `R#C#` appear only in host material. Rows are numbered 1 to 6 from n
 
 | Hour | Detective | Tier | Needs from partner | Clues | Difficulty |
 | :-: | :-: | :--- | :--- | :-: | :-: |
-| 1 | A | Solo-solvable | — | 8 | 4.2 / 10 |
-| 2 | B | Solo-solvable | — | 8 | 4.2 / 10 |
+| 1 | A | Solo-solvable | — | 7 | 2.8 / 10 |
+| 2 | B | Solo-solvable | — | 8 | 3.2 / 10 |
 | 3 | A | Balanced co-op | Beatrice and Edgar's rooms, Hour 2 | 7 | 6.2 / 10 |
 | 4 | B | Balanced co-op | Arthur and Charles's rooms, Hour 3 | 6 | 5.8 / 10 |
 | 5 | A | Movement-heavy co-op | all rooms, Hour 4 | 4 | 8.4 / 10 |
@@ -95,9 +95,9 @@ python3 solve_and_verify.py generate --seed 1225
 python3 solve_and_verify.py reclue --hour 4 --seed 1 --tries 40
 python3 solve_and_verify.py reclue --hour 5 --seed 1 --tries 60 --repose
 python3 solve_and_verify.py reclue --hour 6 --seed 2 --tries 60 --repose
-python3 solve_and_verify.py reclue --hour 1 --seed 1 --tries 40
-python3 solve_and_verify.py reclue --hour 2 --seed 1 --tries 40
 python3 solve_and_verify.py reclue --hour 3 --seed 1 --tries 80 --repose
+python3 solve_and_verify.py reclue --hour 1 --seed 1 --tries 60
+python3 solve_and_verify.py reclue --hour 2 --seed 1 --tries 60
 ```
 
 You can reword any clue's `text` field in `puzzle_data.json` without re-proving anything. The proof depends only on the structured fields (`type`, `suspect`, `room`, …). If you change one of those, run `verify` again.
