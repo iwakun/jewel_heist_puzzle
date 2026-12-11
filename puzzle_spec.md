@@ -89,6 +89,7 @@ Play runs as a relay. Both detectives start together: A solves Hour 1 while B so
 python3 solve_and_verify.py verify   # re-prove everything after editing clues
 python3 build_docs.py                # rebuild these .md files from puzzle_data.json
 python3 render_assets.py             # rebuild svg/solution_hour*.svg
+python3 build_pdf.py                 # rebuild jewel_heist_packet.pdf (player packet)
 # history: the commands that produced this puzzle. puzzle_data.json is the
 # source of truth; replaying them in order is not guaranteed to be byte-identical.
 python3 solve_and_verify.py generate --seed 1225
