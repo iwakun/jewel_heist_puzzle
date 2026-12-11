@@ -6,21 +6,6 @@
     "note": "Clue 'text' fields are free to edit. Structured fields carry the meaning; change them only together with a re-run of verify.",
     "reclued": [
       {
-        "hour": 1,
-        "seed": 1,
-        "tries": 40
-      },
-      {
-        "hour": 2,
-        "seed": 1,
-        "tries": 40
-      },
-      {
-        "hour": 3,
-        "seed": 1,
-        "tries": 40
-      },
-      {
         "hour": 4,
         "seed": 1,
         "tries": 40
@@ -33,8 +18,26 @@
       },
       {
         "hour": 6,
-        "seed": 1,
+        "seed": 2,
         "tries": 60,
+        "repose": true
+      },
+      {
+        "hour": 1,
+        "seed": 1,
+        "tries": 40,
+        "repose": false
+      },
+      {
+        "hour": 2,
+        "seed": 1,
+        "tries": 40,
+        "repose": false
+      },
+      {
+        "hour": 3,
+        "seed": 1,
+        "tries": 80,
         "repose": true
       }
     ]
@@ -684,11 +687,11 @@
     },
     "3": {
       "A": [
-        5,
-        5
+        6,
+        6
       ],
       "B": [
-        2,
+        3,
         3
       ],
       "C": [
@@ -696,15 +699,15 @@
         4
       ],
       "D": [
-        6,
-        6
+        5,
+        5
       ],
       "E": [
         1,
         1
       ],
       "F": [
-        3,
+        2,
         2
       ]
     },
@@ -736,16 +739,16 @@
     },
     "5": {
       "A": [
-        3,
+        2,
         5
       ],
       "B": [
-        1,
+        3,
         6
       ],
       "C": [
         5,
-        2
+        3
       ],
       "D": [
         4,
@@ -756,34 +759,34 @@
         4
       ],
       "F": [
-        2,
-        3
+        1,
+        2
       ]
     },
     "6": {
       "A": [
-        6,
-        5
+        5,
+        4
       ],
       "B": [
-        5,
-        2
+        6,
+        1
       ],
       "C": [
         3,
-        3
+        2
       ],
       "D": [
-        1,
-        1
+        2,
+        3
       ],
       "E": [
         4,
         6
       ],
       "F": [
-        2,
-        4
+        1,
+        5
       ]
     }
   },
@@ -932,9 +935,9 @@
         {
           "id": "H1-3",
           "type": "on_feature",
-          "suspect": "D",
-          "feature": "jewel",
-          "text": "David was standing right in front of the Jewel."
+          "suspect": "E",
+          "feature": "window",
+          "text": "Edgar was standing by a window."
         },
         {
           "id": "H1-4",
@@ -946,9 +949,9 @@
         {
           "id": "H1-5",
           "type": "on_feature",
-          "suspect": "E",
-          "feature": "window",
-          "text": "Edgar was standing by a window."
+          "suspect": "D",
+          "feature": "bench",
+          "text": "David was sitting on a bench."
         },
         {
           "id": "H1-6",
@@ -970,13 +973,6 @@
           "suspect": "A",
           "room": "L",
           "text": "Arthur was in The Landscape Gallery."
-        },
-        {
-          "id": "H1-9",
-          "type": "not_in_room",
-          "suspect": "E",
-          "room": "S",
-          "text": "Edgar was not in The Solarium."
         }
       ]
     },
@@ -988,30 +984,30 @@
         {
           "id": "H2-1",
           "type": "on_feature",
-          "suspect": "E",
-          "feature": "sarcophagus",
-          "text": "Edgar was standing in front of the sarcophagus."
-        },
-        {
-          "id": "H2-2",
-          "type": "on_feature",
-          "suspect": "D",
-          "feature": "bench",
-          "text": "David was sitting on a bench."
-        },
-        {
-          "id": "H2-3",
-          "type": "on_feature",
           "suspect": "F",
           "feature": "statue",
           "text": "Fiona was standing in front of a statue."
         },
         {
-          "id": "H2-4",
+          "id": "H2-2",
+          "type": "on_feature",
+          "suspect": "E",
+          "feature": "sarcophagus",
+          "text": "Edgar was standing in front of the sarcophagus."
+        },
+        {
+          "id": "H2-3",
           "type": "on_feature",
           "suspect": "C",
           "feature": "door",
           "text": "Charles was standing in front of a door."
+        },
+        {
+          "id": "H2-4",
+          "type": "feature_count",
+          "feature": "door",
+          "count": 1,
+          "text": "Exactly one person was standing in front of a door."
         },
         {
           "id": "H2-5",
@@ -1022,17 +1018,17 @@
         },
         {
           "id": "H2-6",
-          "type": "feature_count",
-          "feature": "door",
-          "count": 1,
-          "text": "Exactly one person was standing in front of a door."
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "bench",
+          "text": "David was sitting on a bench."
         },
         {
           "id": "H2-7",
           "type": "room_count",
-          "room": "S",
+          "room": "L",
           "count": 1,
-          "text": "The motion sensor in The Solarium recorded exactly one person."
+          "text": "The motion sensor in The Landscape Gallery recorded exactly one person."
         },
         {
           "id": "H2-8",
@@ -1049,8 +1045,8 @@
       "partner_info": {
         "hour": 2,
         "suspects": [
-          "A",
-          "C"
+          "B",
+          "E"
         ]
       },
       "clues": [
@@ -1063,38 +1059,45 @@
         },
         {
           "id": "H3-2",
-          "type": "on_feature",
-          "suspect": "D",
-          "feature": "column",
-          "text": "David was standing beside a stone column."
+          "type": "room_count",
+          "room": "G",
+          "count": 3,
+          "text": "The motion sensor in The Grand Hall recorded exactly three people."
         },
         {
           "id": "H3-3",
-          "type": "on_feature",
-          "suspect": "E",
-          "feature": "window",
-          "text": "Edgar was standing by a window."
+          "type": "west_of",
+          "suspect": "F",
+          "other": "B",
+          "text": "Fiona was standing further west than Beatrice."
         },
         {
           "id": "H3-4",
+          "type": "on_feature",
+          "suspect": "F",
+          "feature": "painting",
+          "text": "Fiona was standing in front of a painting."
+        },
+        {
+          "id": "H3-5",
           "type": "on_feature",
           "suspect": "C",
           "feature": "door",
           "text": "Charles was standing in front of a door."
         },
         {
-          "id": "H3-5",
-          "type": "on_feature",
-          "suspect": "F",
-          "feature": "door",
-          "text": "Fiona was standing in front of a door."
-        },
-        {
           "id": "H3-6",
           "type": "west_of",
+          "suspect": "D",
+          "other": "A",
+          "text": "David was standing further west than Arthur."
+        },
+        {
+          "id": "H3-7",
+          "type": "not_in_room",
           "suspect": "F",
-          "other": "B",
-          "text": "Fiona was standing further west than Beatrice."
+          "room": "G",
+          "text": "Fiona was not in The Grand Hall."
         }
       ]
     },
@@ -1171,30 +1174,30 @@
         {
           "id": "H5-1",
           "type": "on_feature",
-          "suspect": "B",
-          "feature": "painting",
-          "text": "Beatrice was standing in front of a painting."
+          "suspect": "D",
+          "feature": "sarcophagus",
+          "text": "David was standing in front of the sarcophagus."
         },
         {
           "id": "H5-2",
-          "type": "feature_count",
-          "feature": "door",
-          "count": 0,
-          "text": "No one was standing in front of a door."
+          "type": "on_feature",
+          "suspect": "B",
+          "feature": "jewel",
+          "text": "Beatrice was standing right in front of the Jewel."
         },
         {
           "id": "H5-3",
-          "type": "diagonal",
-          "suspect": "C",
-          "other": "D",
-          "text": "Charles was standing diagonally next to David (corner to corner)."
-        },
-        {
-          "id": "H5-4",
           "type": "room_count",
           "room": "B",
           "count": 1,
           "text": "The motion sensor in The Bronze Room recorded exactly one person."
+        },
+        {
+          "id": "H5-4",
+          "type": "diagonal",
+          "suspect": "A",
+          "other": "B",
+          "text": "Arthur was standing diagonally next to Beatrice (corner to corner)."
         }
       ]
     },
@@ -1223,8 +1226,8 @@
           "id": "H6-2",
           "type": "on_feature",
           "suspect": "B",
-          "feature": "painting",
-          "text": "Beatrice was standing in front of a painting."
+          "feature": "window",
+          "text": "Beatrice was standing by a window."
         },
         {
           "id": "H6-3",
@@ -1235,10 +1238,10 @@
         },
         {
           "id": "H6-4",
-          "type": "diagonal",
-          "suspect": "C",
-          "other": "F",
-          "text": "Charles was standing diagonally next to Fiona (corner to corner)."
+          "type": "on_feature",
+          "suspect": "D",
+          "feature": "bench",
+          "text": "David was sitting on a bench."
         }
       ]
     }

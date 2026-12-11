@@ -30,9 +30,9 @@ DETECTIVE = {1: "A", 2: "B", 3: "A", 4: "B", 5: "A", 6: "B"}
 TIER = {1: "solo", 2: "solo", 3: "balanced", 4: "balanced", 5: "movement", 6: "movement"}
 CLUE_TARGET = {"solo": (5, 12), "balanced": (5, 7), "movement": (3, 4)}
 # Difficulty bands on the 1-10 scale (designer request 2026-12-10): hours 1-2
-# at 3-4, hours 3-4 at 5-6, hours 5-6 at 7-9. Integer bands, so a score must
-# round into the band.
-DIFF_TARGET = {"solo": (2.5, 4.5), "balanced": (4.5, 6.5), "movement": (6.5, 9.5)}
+# at 3-4, hours 3-4 at 5-6, hours 5-6 at 7-9. A band covers the displayed
+# score, e.g. 3-4 means 3.0 <= score < 5.0. 10 is the cap, so 9.95 is the top.
+DIFF_TARGET = {"solo": (3.0, 5.0), "balanced": (5.0, 7.0), "movement": (7.0, 9.95)}
 TIER_WEIGHT = {
     # easy hours lean on direct "where is X" clues; hard hours on relations/counts
     "solo": {"in_room": 1.6, "on_feature": 1.7, "room_count": 1.1, "same_room": 0.7,
@@ -414,6 +414,8 @@ def solve_hour(M, h, room_assign, schedule_rooms, rng, usage, tries, fixed=None)
             ok, sim = human_ok(clues, partner)
             assert ok and sim.solution() == P
             sc = score_result(clues, sim, tier, usage)
+            if tier != "solo":
+                sc += 0.15 * min(nsolo, 20)  # reward hours that truly need the partner
             if best is None or sc > best[0]:
                 best = (sc, P, clues, pinfo, nsolo)
     return best
@@ -683,6 +685,11 @@ def verify():
     rep.check(pc.CAPACITY == {"E": 1, "S": 3, "L": 3, "M": 2, "B": 2, "G": 3},
               f"room capacities {pc.CAPACITY} match spec table")
 
+    rep.head("0b. Difficulty calibration")
+    rep.check(HumanSim(pc.CALIBRATION_CLUES).run(), "calibration puzzle (original Hour 1) solvable")
+    rep.note(f"original Hour 1 raw effort {pc.DIFFICULTY_ANCHOR:.2f} = {pc.CALIBRATION_RATING:g}/10 "
+             f"(designer playtest rating)")
+
     rep.head("1. Schedule validity & heist arc")
     for h in range(1, 7):
         rep.check(pc.is_rook(sched[h]), f"Hour {h}: valid 6x6 rook placement")
@@ -746,6 +753,11 @@ def verify():
         rep.check(ok and sim.solution() == P,
                   f"5. human-deducible without guessing: {len(sim.steps)} steps, rules used "
                   f"{sorted(sim.used_rules())}")
+        lo_d, hi_d = DIFF_TARGET[tier]
+        dval = sim.difficulty() if ok else None
+        rep.check(dval is not None and lo_d <= dval < hi_d,
+                  f"difficulty {dval:.1f}/10 within band [{lo_d:g}, {hi_d:g})" if dval is not None
+                  else "difficulty: not solvable")
         adv = sum(st["rule"] == "subset" for st in sim.steps)
         if adv:
             rep.note(f"uses {adv} advanced subset step(s)")
@@ -756,12 +768,14 @@ def verify():
         for c in clues:
             trial = [x for x in clues if x is not c]
             n, _ = brute_count(trial, partner, cap=2)
-            hok, _ = human_ok(trial, partner)
+            hok, tsim = human_ok(trial, partner)
             reason = []
             if n > 1:
                 reason.append("uniqueness")
             if not hok:
                 reason.append("human deducibility")
+            elif tsim.difficulty() >= hi_d:
+                reason.append(f"difficulty band (rises to {tsim.difficulty():.1f})")
             rep.check(bool(reason), f"6. {c['id']} non-redundant (removing it breaks "
                       f"{' + '.join(reason) or 'nothing'})")
 

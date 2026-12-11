@@ -3,12 +3,16 @@
 
     python3 build_docs.py
 
-Writes puzzle_spec.md, clues_detective_a.md, clues_detective_b.md and
-solve_guide.md. Clue wording comes from each clue's "text" field, so edits made
+Writes puzzle_spec.md, clues_detective_a.md (Hours 1, 3, 5), clues_detective_b.md
+(Hours 2, 4, 6), clues_all_hours.md and solve_guide.md.
+
+instructions.md is hand-edited by the designer: it is only created when missing.
+Pass --reset-instructions to overwrite it with the generated default. Clue wording comes from each clue's "text" field, so edits made
 in puzzle_data.json flow through; the walkthrough is re-derived by running the
 human-logic simulator on the current data.
 """
 import json
+import sys
 from pathlib import Path
 
 import puzzle_core as pc
@@ -72,16 +76,6 @@ def partner_ask(h):
     return f"which rooms **{name_list(pinfo['suspects'])}** were in during Hour {pinfo['hour']}"
 
 
-def partner_tell(h):
-    """What the detective of hour h must pass on, if h+1 needs it."""
-    nxt = HOURS.get(h + 1, {}).get("partner_info")
-    if not nxt:
-        return None
-    if len(nxt["suspects"]) == 6:
-        return f"tell your partner which room **every** suspect was in during Hour {h}"
-    return f"tell your partner which rooms **{name_list(nxt['suspects'])}** were in during Hour {h}"
-
-
 ROOM_ABBR = {"E": "Eg", "S": "So", "L": "La", "M": "Ma", "B": "Br", "G": "Gr"}
 
 
@@ -119,37 +113,42 @@ def cast_line():
 
 # ------------------------------------------------------------------ sheets
 
-def clue_sheet(det):
-    hours = [h for h in range(1, 7) if HOURS[h]["detective"] == det]
-    other = "B" if det == "A" else "A"
-    out = [f"# Jewel Heist — Detective {det}", "",
-           f"You have **Hours {', '.join(map(str, hours))}**. Detective {other} has the "
-           f"others. Use one printed map per hour and pencil each suspect's letter "
-           f"into their square.", "",
+def clue_list(hours):
+    out = []
+    for h in hours:
+        out += [f"# Hour {h}", ""]
+        out += [f"{i}. {c['text']}" for i, c in enumerate(HOURS[h]["clues"], 1)]
+        out.append("")
+    return "\n".join(out)
+
+
+def instructions_doc():
+    out = ["# Jewel Heist — Instructions", "",
+           "Someone has lifted the Jewel from the Museum's Grand Hall. Six suspects spent the "
+           "evening moving from room to room, and the security logs give you six hours of "
+           "evidence. Work out where everyone stood each hour, follow the Jewel, and name who "
+           "has it at the end.", "",
+           "**Two detectives work together.** Detective A has the clues for **Hours 1, 3 and 5**; "
+           "Detective B has **Hours 2, 4 and 6**. Use one printed map per hour and pencil each "
+           "suspect's letter into their square.", "",
            f"**Suspects:** {cast_line()}", "",
            "## Rules", "", RULES, "",
-           "## Reading the clues", "", GLOSSARY, ""]
-    for h in hours:
-        hd = HOURS[h]
-        out.append(f"## Hour {h}")
-        out.append("")
+           "## Reading the clues", "", GLOSSARY, "",
+           "## Working together", "",
+           "Hours 1 and 2 can each be solved alone, so start at the same time. From Hour 3 on, "
+           "each hour needs facts from the hour your partner just solved:", "",
+           "| Hour | Solved by | Before you start, ask your partner… |",
+           "| :-: | :-: | :--- |"]
+    for h in range(1, 7):
         ask = partner_ask(h)
-        if ask:
-            out.append(f"> 🔗 **You need your partner for this hour.** Once they've "
-                       f"solved Hour {h - 1}, ask them {ask}.")
-        else:
-            out.append("> You can solve this hour on your own.")
-        out.append("")
-        for i, c in enumerate(hd["clues"], 1):
-            out.append(f"{i}. {c['text']}")
-        out.append("")
-        tell = partner_tell(h)
-        if tell:
-            out.append(f"> 📣 **When you've solved Hour {h}:** {tell}.")
-            out.append("")
-    out.append("## Final question")
-    out.append("")
-    out.append("Together, follow the Jewel hour by hour. **Who holds it at the end of Hour 6?**")
+        out.append(f"| {h} | Detective {HOURS[h]['detective']} | "
+                   f"{ask[0].upper() + ask[1:] if ask else 'Nothing, solve it on your own'} |")
+    out += ["",
+            "Quick check: every suspect's Hour 2 room must be through a door from their Hour 1 "
+            "room. If it isn't, one of you has made a mistake.", "",
+            "Playing solo? Use the all-hours clue sheet and solve the hours in order.", "",
+            "## Final question", "",
+            "Together, follow the Jewel hour by hour. **Who holds it at the end of Hour 6?**"]
     return "\n".join(out) + "\n"
 
 
@@ -162,7 +161,7 @@ def spec_doc():
         "A two-player cooperative logic puzzle that combines Murdoku-style grid deduction "
         "with Kronologic-style movement tracking. Target time is 35 to 50 minutes.", "",
         "## Cast", "", cast_line(), "",
-        "## Rules (as printed on both clue sheets)", "", RULES, "",
+        "## Rules (as printed in instructions.md)", "", RULES, "",
         "## The Museum", "",
         "The floor plan is the locked template `assets/museum_floorplan_template.svg`. "
         "The walkable floor is a 6×6 grid. Every exhibit (statues, columns, the sarcophagus "
@@ -174,8 +173,8 @@ def spec_doc():
         "Coordinates `R#C#` appear only in host material. Rows are numbered 1 to 6 from north "
         "to south and columns 1 to 6 from west to east, counting walkable squares only.", "",
         "## How the two detectives interlock", "",
-        "| Hour | Detective | Tier | Needs from partner | Clues |",
-        "| :-: | :-: | :--- | :--- | :-: |",
+        "| Hour | Detective | Tier | Needs from partner | Clues | Difficulty |",
+        "| :-: | :-: | :--- | :--- | :-: | :-: |",
     ]
     tier_name = {"solo": "Solo-solvable", "balanced": "Balanced co-op",
                  "movement": "Movement-heavy co-op"}
@@ -185,17 +184,27 @@ def spec_doc():
         need = "—" if not p else (f"all rooms, Hour {p['hour']}" if len(p["suspects"]) == 6
                                   else f"{name_list(p['suspects'])}'s rooms, Hour {p['hour']}")
         lines.append(f"| {h} | {hd['detective']} | {tier_name[hd['tier']]} | {need} | "
-                     f"{len(hd['clues'])} |")
+                     f"{len(hd['clues'])} | {hour_difficulty(h):.1f} / 10 |")
     lines += [
         "",
+        "Difficulty climbs from about 3–4 (Hours 1–2) through 5–6 (Hours 3–4) to 7–9 "
+        "(Hours 5–6). It's measured by `solve_and_verify.py`: the human-logic simulator always "
+        "takes the easiest step available, each step costs effort according to how much you "
+        "must hold in your head, and the total is scaled so the first playtested Hour 1 "
+        "(rated 8/10) scores 8. Treat it as a model to check against playtests, not a "
+        "measurement.", "",
         "Play runs as a relay. Both detectives start together: A solves Hour 1 while B solves "
         "Hour 2, and neither needs the other for these. B then passes the needed Hour 2 facts "
-        "to A for Hour 3, A passes Hour 3 facts to B for Hour 4, and so on. Each sheet says "
-        "exactly what to ask for and what to hand over. Hours 1 and 2 also give a free error "
+        "to A for Hour 3, A passes Hour 3 facts to B for Hour 4, and so on. Players are not "
+        "told which facts to share, so working that out is part of the puzzle. The column above "
+        "is the minimum each hour needs, which makes a good hint. Sharing every room is also "
+        "proven to work for each hour. Hours 1 and 2 also give a free error "
         "check, because every suspect's Hour 2 room must be through a door from their Hour 1 room.", "",
         "## Host overview", "",
         "- **Materials:** six copies of the blank map per team (or three per detective), "
-        "`clues_detective_a.md` and `clues_detective_b.md` printed separately, and pencils.",
+        "`instructions.md` (one copy each), `clues_detective_a.md` (Hours 1, 3, 5) and "
+        "`clues_detective_b.md` (Hours 2, 4, 6), and pencils. `clues_all_hours.md` has every "
+        "hour on one sheet, for solo play or for the host.",
         "- **Answer key:** `svg/solution_hour1.svg` to `solution_hour6.svg`. The ringed letter "
         "with the gold diamond is whoever holds the Jewel at the end of that hour.",
         "- **Hints and full walkthrough:** `solve_guide.md`, which also has the final answer.",
@@ -206,7 +215,9 @@ def spec_doc():
         "python3 solve_and_verify.py verify   # re-prove everything after editing clues",
         "python3 build_docs.py                # rebuild these .md files from puzzle_data.json",
         "python3 render_assets.py             # rebuild svg/solution_hour*.svg",
-        f"python3 solve_and_verify.py generate --seed {v['generator_seed']}   # recreate the base puzzle",
+        "# history: the commands that produced this puzzle. puzzle_data.json is the",
+        "# source of truth; replaying them in order is not guaranteed to be byte-identical.",
+        f"python3 solve_and_verify.py generate --seed {v['generator_seed']}",
         *[f"python3 solve_and_verify.py reclue --hour {r['hour']} --seed {r['seed']} --tries {r['tries']}"
           + (" --repose" if r.get("repose") else "") for r in v.get("reclued", [])],
         "```", "",
@@ -243,6 +254,16 @@ def event_line(ev):
     return EVENT_TEXT[e].format(holder=holder, room=room, to=NAMES[ev["holder_after"]])
 
 
+def hour_partner(h):
+    hd = HOURS[h]
+    return partner_constraints(hd["partner_info"], ROOMS) if hd["partner_info"] else []
+
+
+def hour_difficulty(h):
+    sim = HumanSim(HOURS[h]["clues"], hour_partner(h))
+    return sim.difficulty() if sim.run() else float("nan")
+
+
 def walkthrough(h):
     hd = HOURS[h]
     partner = partner_constraints(hd["partner_info"], ROOMS) if hd["partner_info"] else []
@@ -252,8 +273,11 @@ def walkthrough(h):
     if not ok:
         lines.append("> ⚠️ The human-logic simulator could not finish this hour with the current "
                      "data. Run `solve_and_verify.py verify`.")
+    hardest = max(range(len(sim.steps)), key=lambda i: sim.steps[i]["cost"]) if sim.steps else -1
     for n, st in enumerate(sim.steps, 1):
         tag = RULE_LABEL[st["rule"]]
+        if n - 1 == hardest and st["cost"] > 0:
+            tag = "🔑 key step · " + tag
         if st["ref"] is not None:
             tag = f"Clue {st['ref'] + 1}" if st["rule"] == "given" else f"{tag} · clue {st['ref'] + 1}"
         line = f"{n}. *{tag}.* {st['why']}"
@@ -287,11 +311,12 @@ def guide_doc():
             "*Row/column claim:* a suspect confined to one row or column owns it. *Hidden "
             "single:* only one suspect can still reach a row or column. *Counting:* sensor or "
             "feature totals. *Relation:* same room, diagonal, or north/west comparisons. Each "
-            "step follows from the steps before it, so no guessing is needed.", ""]
+            "step follows from the steps before it, so no guessing is needed. The 🔑 marks each "
+            "hour's hardest step, which is the best place to give a hint.", ""]
     for h in range(1, 7):
         hd = HOURS[h]
         ev = tl[h - 1]
-        out.append(f"## Hour {h} — Detective {hd['detective']}")
+        out.append(f"## Hour {h} — Detective {hd['detective']} — difficulty {hour_difficulty(h):.1f}/10")
         out.append("")
         ask = partner_ask(h)
         out.append(f"**Partner input:** {'none, solved alone' if not ask else 'ask ' + ask.replace('**', '')}.")
@@ -321,13 +346,20 @@ def guide_doc():
 def main():
     files = {
         "puzzle_spec.md": spec_doc(),
-        "clues_detective_a.md": clue_sheet("A"),
-        "clues_detective_b.md": clue_sheet("B"),
+        "clues_detective_a.md": clue_list([1, 3, 5]),
+        "clues_detective_b.md": clue_list([2, 4, 6]),
+        "clues_all_hours.md": clue_list(range(1, 7)),
         "solve_guide.md": guide_doc(),
     }
     for name, text in files.items():
         (ROOT / name).write_text(text)
         print(f"wrote {name}")
+    inst = ROOT / "instructions.md"
+    if inst.exists() and "--reset-instructions" not in sys.argv:
+        print("kept instructions.md (hand-edited; --reset-instructions to regenerate)")
+    else:
+        inst.write_text(instructions_doc())
+        print("wrote instructions.md")
 
 
 if __name__ == "__main__":
