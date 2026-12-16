@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Build the printable player packet: jewel_heist_packet.pdf
+"""Build the printable player packets.
 
     python3 build_pdf.py
 
-Pages:
+jewel_heist_packet.pdf
   1. Instructions          (instructions.md, as hand-edited)
   2. Clues, all hours      (clues_all_hours.md)
   3. Six blank maps, 3 rows x 2 columns, with one shared legend at the bottom
+
+jewel_heist_packet_split.pdf
+  1. Instructions
+  2. Detective A clues     (clues_detective_a.md: Hours 1, 3, 5)
+  3. Detective B clues     (clues_detective_b.md: Hours 2, 4, 6)
+  4. Six blank maps, as above
 
 The maps come from assets/museum_floorplan_template.svg. The template file
 itself is never modified: each map is an in-memory copy with the legend
@@ -27,6 +33,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "assets" / "museum_floorplan_template.svg"
 OUT = ROOT / "jewel_heist_packet.pdf"
+OUT_SPLIT = ROOT / "jewel_heist_packet_split.pdf"
 
 MAP_VIEWBOX = "52 22 900 724"      # header + floor plan + room labels, no legend
 LEGEND_VIEWBOX = "60 770 870 76"   # legend icons and captions only
@@ -83,6 +90,11 @@ em { color: #333; }
 .hour h2 { margin-top: 0; }
 .hour ol { padding-left: 18pt; }
 .hour li { margin: 3.5pt 0; }
+.single { font-size: 13pt; line-height: 1.4; }
+.single h2 { font-size: 15pt; }
+.single .hour { margin-bottom: 22pt; }
+.single .hour ol { padding-left: 24pt; }
+.single .hour li { margin: 6pt 0; }
 
 .maps { height: 9.75in; display: flex; flex-direction: column; }
 .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr;
@@ -93,45 +105,64 @@ em { color: #333; }
 """
 
 
-def build_html():
+def hour_blocks(path):
+    blocks = []
+    for block in re.split(r"^# ", path.read_text(), flags=re.M)[1:]:
+        title, body = block.split("\n", 1)
+        blocks.append(f'<div class="hour"><h2>{title.strip()}</h2>'
+                      f'{markdown.markdown(body, extensions=["sane_lists"])}</div>')
+    return blocks
+
+
+def all_hours_page():
+    blocks = hour_blocks(ROOT / "clues_all_hours.md")
+    half = (len(blocks) + 1) // 2
+    return (f'<section class="page clues"><h1>Jewel Heist — Clues</h1><div class="hours">'
+            f'<div>{"".join(blocks[:half])}</div><div>{"".join(blocks[half:])}</div>'
+            f'</div></section>')
+
+
+def detective_page(letter):
+    blocks = hour_blocks(ROOT / f"clues_detective_{letter.lower()}.md")
+    return (f'<section class="page clues single"><h1>Jewel Heist — Detective {letter}</h1>'
+            f'{"".join(blocks)}</section>')
+
+
+def maps_page():
     svg = TEMPLATE.read_text()
     map_src = svg_variant(svg, MAP_VIEWBOX, drop_legend=True)
     legend_src = svg_variant(svg, LEGEND_VIEWBOX, drop_legend=False)
-
-    clue_md = (ROOT / "clues_all_hours.md").read_text()
-    hours = re.split(r"^# ", clue_md, flags=re.M)[1:]
-    hour_blocks = []
-    for block in hours:
-        title, body = block.split("\n", 1)
-        hour_blocks.append(f'<div class="hour"><h2>{title.strip()}</h2>'
-                           f'{markdown.markdown(body, extensions=["sane_lists"])}</div>')
-
-    half = (len(hour_blocks) + 1) // 2
-    hours_html = (f'<div>{"".join(hour_blocks[:half])}</div>'
-                  f'<div>{"".join(hour_blocks[half:])}</div>')
     maps = "".join(f'<img src="{map_src}" alt="Museum floor plan">' for _ in range(6))
+    return (f'<section class="page maps"><div class="grid">{maps}</div>'
+            f'<div class="legend"><img src="{legend_src}" alt="Legend"></div></section>')
+
+
+def build_html(clue_pages):
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Jewel Heist</title><style>{CSS}</style></head>
 <body>
 <section class="page instructions">{md_html(ROOT / "instructions.md")}</section>
-<section class="page clues"><h1>Jewel Heist — Clues</h1>
-<div class="hours">{hours_html}</div></section>
-<section class="page maps"><div class="grid">{maps}</div>
-<div class="legend"><img src="{legend_src}" alt="Legend"></div></section>
+{clue_pages}
+{maps_page()}
 </body></html>"""
+
+
+def print_pdf(chrome, html_text, out):
+    with tempfile.TemporaryDirectory() as tmp:
+        html = Path(tmp) / "packet.html"
+        html.write_text(html_text)
+        subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--user-data-dir={tmp}/profile", f"--print-to-pdf={out}",
+                        html.as_uri()], check=True, capture_output=True)
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 def main():
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         sys.exit("google-chrome not found")
-    with tempfile.TemporaryDirectory() as tmp:
-        html = Path(tmp) / "packet.html"
-        html.write_text(build_html())
-        subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={tmp}/profile", f"--print-to-pdf={OUT}",
-                        html.as_uri()], check=True, capture_output=True)
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print_pdf(chrome, build_html(all_hours_page()), OUT)
+    print_pdf(chrome, build_html(detective_page("A") + detective_page("B")), OUT_SPLIT)
 
 
 if __name__ == "__main__":
